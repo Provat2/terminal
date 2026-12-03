@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Task Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">TEAM WORKSPACE</div><h1>Task Hub</h1></div>
+    <div class="top-actions">
+      <a class="button secondary" href="admin.html">Admin panel</a>
+      <button class="button primary" id="openAddTask">+ Add Task</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div><h2>Team tasks</h2><p>Choose a member to view their assigned tasks.</p></div>
+      <span class="live-indicator"><i></i> Live board</span>
+    </section>
+    <nav id="memberTabs" class="tabs" aria-label="Team members"></nav>
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2 id="selectedMember">All tasks</h2><p id="taskCount">Loading tasks…</p></div>
+        <span class="hint">Click a status to move it to the next stage</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Task ID</th><th>Assigned to</th><th>Status</th><th>Created</th></tr></thead>
+          <tbody id="taskRows"><tr><td colspan="4" class="empty">Connecting to Firebase…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" class="dialog-card">
+      <div class="dialog-head"><div><div class="eyebrow">NEW TASK</div><h2>Add a task</h2></div><button type="button" class="close" data-close="taskDialog">×</button></div>
+      <label>Four-digit task ID<input id="taskId" inputmode="numeric" maxlength="4" placeholder="0001" required pattern="[0-9]{4}"></label>
+      <label>Assign to<select id="taskMember" required></select></label>
+      <div class="dialog-actions"><button type="button" class="button secondary" data-close="taskDialog">Cancel</button><button class="button primary" type="submit">Create task</button></div>
+      <p class="form-message" id="taskMessage"></p>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

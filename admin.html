@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Team Task Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">TEAM WORKSPACE</div><h1>Admin panel</h1></div>
+    <div class="top-actions"><a class="button secondary" href="index.html">← Task board</a></div>
+  </header>
+  <main class="container admin-layout">
+    <section class="intro"><div><h2>Team management</h2><p>Add team members. Their tabs will appear on the task board automatically.</p></div></section>
+    <section class="panel form-panel">
+      <div class="panel-heading"><div><h2>Add a member</h2><p>Enter the member's display name and email.</p></div></div>
+      <form id="memberForm" class="member-form">
+        <label>Member name<input id="memberName" placeholder="e.g. Sifat" required maxlength="60"></label>
+        <label>Email address<input id="memberEmail" type="email" placeholder="name@example.com" required></label>
+        <button class="button primary" type="submit">+ Add member</button>
+      </form>
+      <p id="memberMessage" class="form-message"></p>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Current members</h2><p>Members currently saved in Firestore.</p></div></div>
+      <div id="memberList" class="member-list"><p class="empty">Loading members…</p></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
