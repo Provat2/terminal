@@ -1,27 +1,45 @@
-TEAM TASK HUB — STARTER FILES
+TERMINAL — UPDATED TASK MANAGEMENT PROJECT
 
 Files:
-- index.html: task board
+- index.html: task board and Get Task view
 - admin.html: member management page
-- style.css: shared design
-- app.js: task board logic
-- admin.js: member management logic
-- firebase.js: Firebase connection
+- style.css: shared design and status colors
+- app.js: task board, task creation, claiming, status updates, and deletion
+- admin.js: member management
+- firebase.js: existing Firebase connection
 
-IMPORTANT SECURITY NOTE:
-Your Firestore rules are currently `allow read, write: if false;`.
-That is safe, but the app will show permission errors until you configure an access model.
+GET TASK
+- Task creation is available only in the Get Task tab.
+- Each task must have a unique four-digit ID.
+- New Task entries appear in the New Task table.
+- Reused Task entries appear in the Reused Task table.
+- Creating a Reused Task permanently deletes every existing task document with the same task ID, then creates a fresh entry in the Reused Task table.
+- Claim opens a list of member buttons. Selecting a member assigns the task, sets User Status to Task Claimed, and opens that member's tab.
+- Once claimed, the task is no longer shown in either Get Task table.
 
-You asked for no login. A completely unauthenticated Firestore app cannot securely tell Sifat apart from other visitors or protect admin.html. Hiding the admin link or using a JavaScript password is not real security. Do NOT publish rules allowing unrestricted public read/write for a real team database.
+STATUSES
+User Status:
+- Task Claimed (yellow)
+- In Progress (pink)
+- ZIP Uploaded (green)
+- Prompt Run (blue)
 
-Before enabling database access, choose a secure approach:
-1. Individual Firebase sign-in (can be made low-friction).
-2. A backend/server-side access system that verifies team members and admin permissions.
+Admin Status:
+- No Status
+- Run Uploaded (purple)
+- Submitted (blue)
+- Approved (green)
+- HDM Approved (deep green)
+- Rework (red)
+- Signed Off (gray)
 
-The Admin page in this starter is a user interface only; it is NOT access-protected yet.
-The Firebase web config is intended to be included in frontend code. Firestore Security Rules are what protect the data.
+Prompt Run is blocked in the website interface unless Admin Status is not No Status.
 
-To run locally, use a local development server (for example VS Code Live Server). Opening index.html directly with file:// may block JavaScript modules.
+FIRESTORE RULES
+The task collection needs read/create/update/delete permission for the current app features, and members need read/create/update permission. If your current rules block deletion, update the tasks rule to allow delete.
 
-TASK DELETION:
-The task board now includes a Delete button on each task. It asks for confirmation and then permanently deletes that task document from Firestore. To allow this, the tasks Firestore rule must include `delete: if true` as shown in the setup instructions.
+SECURITY WARNING
+This project currently has no sign-in/authentication. Public Firestore rules allow anyone who can access the website to read or change database records. The admin page is not protected by real admin authentication. Do not store sensitive information or use unrestricted rules for important production data.
+
+DEPLOYMENT
+Replace the files in your existing GitHub repository with these updated files, then allow Vercel to redeploy. Keep your existing Firebase project and configuration.
